@@ -1,0 +1,77 @@
+[
+  {
+    "file": "src/buf.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-std=c17",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Wshadow",
+      "-Wconversion",
+      "-Wmissing-prototypes",
+      "-g",
+      "-O0",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-Iinclude",
+      "-Isrc",
+      "src/buf.c",
+      "-o",
+      "build/test_debug"
+    ],
+    "directory": "/home/viacheslav/Desktop/slzip",
+    "output": "build/test_debug"
+  },
+  {
+    "file": "src/strutil.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-std=c17",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Wshadow",
+      "-Wconversion",
+      "-Wmissing-prototypes",
+      "-g",
+      "-O0",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-Iinclude",
+      "-Isrc",
+      "src/strutil.c",
+      "-o",
+      "build/test_debug"
+    ],
+    "directory": "/home/viacheslav/Desktop/slzip",
+    "output": "build/test_debug"
+  },
+  {
+    "file": "tests/test_main.c",
+    "arguments": [
+      "/usr/bin/gcc",
+      "-std=c17",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Wshadow",
+      "-Wconversion",
+      "-Wmissing-prototypes",
+      "-g",
+      "-O0",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-Iinclude",
+      "-Isrc",
+      "tests/test_main.c",
+      "-o",
+      "build/test_debug"
+    ],
+    "directory": "/home/viacheslav/Desktop/slzip",
+    "output": "build/test_debug"
+  }
+]
