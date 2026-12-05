@@ -1,16 +1,15 @@
 #include <stdint.h>
 #include <stdio.h>
+#include "strutil.h"
 
-int main(int argc, char **argv) {
-  if (argc != 2) {
-    fprintf(stderr, "usage: %s FILE\n", argv[0]);
-    return 1;
-  }
-  FILE *f = fopen(argv[1], "rb"); /* "b" matters on Windows */
+void hex_dump(char *path) {
+
+  FILE *f = fopen(path, "rb"); /* "b" matters on Windows */
   if (!f) {
-    perror(argv[1]);
-    return 1;
+    perror(path);
+    return;
   }
+  
   uint8_t chunk[16];
   size_t n, offset = 0;
   while ((n = fread(chunk, 1, sizeof chunk, f)) > 0) {
@@ -23,8 +22,8 @@ int main(int argc, char **argv) {
   if (ferror(f)) {
     perror("read");
     fclose(f);
-    return 1;
+    return;
   }
   fclose(f);
-  return 0;
+  return;
 }
