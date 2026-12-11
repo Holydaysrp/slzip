@@ -13,6 +13,7 @@ INC     = -Iinclude -Isrc
 SRC     = $(wildcard src/*.c)
 TESTS   = $(wildcard tests/*.c)
 HEADERS = $(wildcard include/*.h src/*.h tests/*.h)
+TOOLS = $(wildcard tools/*.c)
 
 # ---- targets -----------------------------------------------------------
 all: build/test_debug build/hexdump
@@ -20,7 +21,7 @@ all: build/test_debug build/hexdump
 build:
 	mkdir -p build
 
-build/test_debug: $(SRC) $(TESTS) $(HEADERS) | build
+build/test_debug: $(SRC) $(TESTS) $(HEADERS) $(TOOLS) | build
 	$(CC) $(CFLAGS_DEBUG) $(INC) $(filter %.c,$^) -o $@
 
 build/test_valgrind: $(SRC) $(TESTS) $(HEADERS) | build

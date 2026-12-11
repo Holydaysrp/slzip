@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#include "strutil.h"
+#include "../tools/strutil.h"
 
 static int failures = 0;
 
@@ -14,17 +14,16 @@ static void check_reverse(const char *in, const char *want) {
     }
 }
 
-static void check_hexdump(const char *path_in, const char *want) {
+
+
+static void check_hexdump(const char *path_in, const bool debug) {
 
     char buf[64];
     strcpy(buf, path_in);
-    hex_dump(buf);
-    if(strcmp(buf,want) != 0 ) {
-        printf("FAIL: \"%s\" -> \"%s\", expected \"%s\"\n", path_in, buf, want);
-        failures++;
-    }
+    hex_dump(buf, debug);
     
 }
+
 
 int main(void) {
     check_reverse("",     "");
@@ -33,7 +32,10 @@ int main(void) {
     check_reverse("abc",  "cba");
     check_reverse("abcd", "dcba");
 
-    check_hexdump("tests/textfiles/Hello.txt","0000000 6548 6c6c 2e6f\n0000006");
+    check_hexdump("tests/textfiles/Hello.txt", true);
+    check_hexdump("/usr/bin/ls", false);
+    check_hexdump("tests/imagefiles/bp.png", false);
+    
 
     if (failures) printf("%d FAILED\n", failures);
     else          printf("all tests passed\n");

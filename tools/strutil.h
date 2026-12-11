@@ -3,8 +3,14 @@
 
 /* Reverse the NUL-terminated string s in place. s must be writable. */
 
+#include <stddef.h>
+#include <stdint.h>
+#include <stdbool.h>
+
 void str_reverse(char *s);
 
-void hex_dump(char *path);
+// hex dump returns length of the path
+
+void hex_dump(char *path, bool debug);
 
 #endif
